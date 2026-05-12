@@ -1,7 +1,7 @@
 # Security Group EKS Cluster
 
 resource "aws_security_group" "eks_cluster" {
-  name        = "${var.projectName}-eks-cluster-sg-${var.environment}"
+  name        = "${var.project_name}-eks-cluster-sg-${var.environment}"
   description = "Security group for EKS cluster"
   vpc_id      = local.vpc_id
 
@@ -22,7 +22,7 @@ resource "aws_security_group" "eks_cluster" {
   }
 
   tags = {
-    Name        = "${var.projectName}-eks-cluster-sg-${var.environment}"
+    Name        = "${var.project_name}-eks-cluster-sg-${var.environment}"
     Environment = var.environment
   }
 }

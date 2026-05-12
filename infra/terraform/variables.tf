@@ -4,7 +4,7 @@ variable "environment" {
   default     = "dev"
 }
 
-variable "projectName" {
+variable "project_name" {
   description = "Project name for resource naming"
   type        = string
   default     = "ia-arch-analyzer"

@@ -1,6 +1,6 @@
 resource "aws_eks_node_group" "node_group" {
   cluster_name    = aws_eks_cluster.cluster.name
-  node_group_name = "nodeg-${var.projectName}"
+  node_group_name = "nodeg-${var.project_name}"
   node_role_arn   = aws_iam_role.node.arn
   
   # Nodes em subnets privadas apenas
@@ -28,7 +28,7 @@ resource "aws_eks_node_group" "node_group" {
   tags = merge(
     local.eks_tags,
     {
-      Name = "nodeg-${var.projectName}"
+      Name = "nodeg-${var.project_name}"
     }
   )
 }

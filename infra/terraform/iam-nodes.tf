@@ -29,7 +29,7 @@ resource "aws_iam_role_policy_attachment" "node_ecr" {
 }
 
 resource "aws_iam_role_policy" "node_sqs" {
-  name = "${var.projectName}-eks-node-sqs-${var.environment}"
+  name = "${var.project_name}-eks-node-sqs-${var.environment}"
   role = aws_iam_role.node.name
 
   policy = jsonencode({

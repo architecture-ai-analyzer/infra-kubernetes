@@ -25,7 +25,7 @@ provider "aws" {
       Environment = var.environment
       ManagedBy   = "Terraform"
       Repository  = "infra-kubernetes"
-      Project     = var.projectName
+      Project     = var.project_name
     }
   }
 }

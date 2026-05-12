@@ -5,7 +5,7 @@ resource "aws_iam_openid_connect_provider" "eks" {
 }
 
 resource "aws_iam_role" "lb_controller" {
-  name = "${var.projectName}-eks-lb-controller-${var.environment}"
+  name = "${var.project_name}-eks-lb-controller-${var.environment}"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -36,7 +36,7 @@ resource "aws_iam_role_policy_attachment" "lb_controller_ec2_readonly" {
 
 # Política adicional para gerenciar Security Groups, Target Groups, etc
 resource "aws_iam_role_policy" "lb_controller_additional" {
-  name = "${var.projectName}-lb-controller-additional-${var.environment}"
+  name = "${var.project_name}-lb-controller-additional-${var.environment}"
   role = aws_iam_role.lb_controller.id
   
   policy = jsonencode({
